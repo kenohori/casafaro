@@ -6,6 +6,22 @@ description: >-
   daños y construir paz con organizaciones, comunidades e instituciones.
 ---
 
+<div class="postales-teaser" id="postalesTeaser">
+    <button type="button" class="postales-teaser-close" id="postalesTeaserClose" aria-label="Cerrar">&times;</button>
+    <a href="{{ site.baseurl }}/postales-2026/" class="postales-teaser-link" aria-label="Ver Postales del 2026">
+        <div class="postales-env" id="postalesEnv" aria-hidden="true">
+            <svg class="postales-sp" viewBox="0 0 580 480" preserveAspectRatio="none"><g stroke-width="4" style="transition-delay:1.1s"><path d="M6 58H50M28 36V80M12.4 42.4L43.6 73.6M12.4 73.6L43.6 42.4"/></g><g stroke-width="2.4" style="transition-delay:1.25s"><path d="M54 8H78M66 -4V20M57.5 -0.5L74.5 16.5M57.5 16.5L74.5 -0.5"/></g><g stroke-width="2" style="transition-delay:1.4s"><path d="M1 124H19M10 115V133M3.6 117.6L16.4 130.4M3.6 130.4L16.4 117.6"/></g><g stroke-width="3" style="transition-delay:1.2s"><path d="M547 28H577M562 13V43M551.4 17.4L572.6 38.6M551.4 38.6L572.6 17.4"/></g><g stroke-width="2" style="transition-delay:1.45s"><path d="M562 96H580M571 87V105M564.6 89.6L577.4 102.4M564.6 102.4L577.4 89.6"/></g></svg>
+            <div class="postales-eb"></div>
+            <div class="postales-card postales-parcel"><span class="postales-rb postales-v"></span><span class="postales-rb postales-h"></span><img class="postales-bow" src="postales-2026/img/isotype-white.png" alt=""></div>
+            <div class="postales-card postales-cover"><small><span>casafaro</span><em>Postales 2026</em></small><strong>Postales<br>del 2026</strong></div>
+            <div class="postales-pocket"><div class="postales-to">Para:<b>ti</b></div></div>
+            <div class="postales-estamp"></div>
+            <div class="postales-flap"></div>
+            <div class="postales-seal"><img src="postales-2026/img/isotype-white.png" alt=""></div>
+        </div>
+    </a>
+</div>
+
 <header id="inicio" class="hero d-flex align-items-center">
     <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
     <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
@@ -143,6 +159,22 @@ description: >-
         <a href="{{ site.baseurl }}/contact" class="btn btn-cf btn-cf-white btn-lg">Hablemos</a>
     </div>
 </section>
+
+<script>
+    (function () {
+        var teaser = document.getElementById('postalesTeaser');
+        var env = document.getElementById('postalesEnv');
+        var closeBtn = document.getElementById('postalesTeaserClose');
+        if (!teaser || !env || !closeBtn) return;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var openEnv = function () { env.classList.add('is-open'); };
+        if (reduce) { openEnv(); } else { setTimeout(openEnv, 500); }
+        closeBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            teaser.classList.add('is-hidden');
+        });
+    })();
+</script>
 
 <script>
     gsap.registerPlugin(ScrollTrigger);

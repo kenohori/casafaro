@@ -813,3 +813,211 @@ body {
     padding: 4.5rem 0;
   }
 }
+.postales-teaser {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 10, 10, 0.6);
+}
+.postales-teaser.is-hidden {
+  display: none;
+}
+.postales-teaser-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #151515;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.postales-teaser-close:hover {
+  background: #ffffff;
+}
+.postales-teaser-link {
+  display: block;
+  text-decoration: none;
+}
+.postales-env {
+  position: relative;
+  width: min(420px, 82vw);
+  aspect-ratio: 1.45;
+  perspective: 1400px;
+}
+.postales-env .postales-eb,
+.postales-env .postales-pocket,
+.postales-env .postales-flap {
+  position: absolute;
+  inset: 0;
+}
+.postales-env .postales-eb {
+  background: #F4F4F4;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+}
+.postales-env .postales-card {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 5%;
+  height: 88%;
+  background: #FF4A4A;
+  color: #fff;
+  padding: 6% 7%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 1.1s cubic-bezier(.2, 0, 0, 1) .25s;
+  z-index: 2;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .15);
+}
+.postales-env .postales-card small {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.postales-env .postales-card small em {
+  font-style: normal;
+  color: #000;
+}
+.postales-env .postales-card strong {
+  margin-top: 7%;
+  font-weight: 300;
+  font-size: clamp(26px, 5vw, 40px);
+  line-height: .9;
+  letter-spacing: -.04em;
+}
+.postales-env .postales-pocket {
+  z-index: 3;
+  background: #fff;
+  clip-path: polygon(0 30%, 50% 64%, 100% 30%, 100% 100%, 0 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06);
+}
+.postales-env .postales-pocket .postales-to {
+  position: absolute;
+  left: 8%;
+  bottom: 10%;
+  font-size: 13px;
+  color: #68696C;
+  width: 44%;
+}
+.postales-env .postales-pocket .postales-to b {
+  display: block;
+  font-weight: 400;
+  font-size: 17px;
+  color: #000;
+}
+.postales-env .postales-flap {
+  z-index: 4;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: top;
+  transition: transform .7s cubic-bezier(.2, 0, 0, 1), z-index 0s .35s;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .1));
+}
+.postales-env .postales-seal {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+  border-radius: 50%;
+  background: #FF4A4A;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+  transition: opacity .3s;
+}
+.postales-env .postales-seal img {
+  width: 26px;
+}
+.postales-env.is-open .postales-flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+.postales-env.is-open .postales-seal {
+  opacity: 0;
+}
+.postales-env.is-open .postales-card.postales-cover {
+  transform: translateY(-27%) rotate(-2deg);
+}
+.postales-env .postales-card.postales-parcel {
+  background: #003C3C;
+  overflow: hidden;
+  z-index: 1;
+  transition-delay: .15s;
+}
+.postales-env.is-open .postales-card.postales-parcel {
+  transform: translate(4%, -56%) rotate(5deg);
+}
+.postales-parcel .postales-rb {
+  position: absolute;
+  background: #36CDCB;
+}
+.postales-parcel .postales-v {
+  left: 76%;
+  top: 0;
+  bottom: 0;
+  width: 5%;
+}
+.postales-parcel .postales-h {
+  left: 0;
+  right: 0;
+  top: 15%;
+  height: 7%;
+}
+.postales-parcel .postales-bow {
+  position: absolute;
+  left: 69.6%;
+  top: 1%;
+  width: 27%;
+}
+.postales-sp {
+  position: absolute;
+  inset: -34% -6% 0;
+  width: 112%;
+  height: 134%;
+  z-index: 0;
+  overflow: visible;
+  fill: none;
+  stroke: #FF4A4A;
+  pointer-events: none;
+}
+.postales-sp g {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0) rotate(-60deg);
+  transition: transform .7s cubic-bezier(.2, 1.4, .4, 1);
+}
+.postales-env.is-open .postales-sp g {
+  transform: none;
+}
+.postales-env .postales-estamp {
+  position: absolute;
+  right: 6%;
+  bottom: 12%;
+  z-index: 4;
+  width: 56px;
+  height: 64px;
+  background: radial-gradient(circle, transparent 2.6px, #FF4A4A 3px) -4px -4px/8px 8px;
+}
+.postales-env .postales-estamp::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: #FF4A4A url('../postales-2026/img/isotype-white.png') center/60% no-repeat;
+}
+
+@media (max-width: 991.98px) {
+  .postales-teaser-close {
+    top: 92px;
+  }
+}

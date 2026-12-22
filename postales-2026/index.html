@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postales del 2026 · versión animada</title>
+<meta name="claude:search" content="Micrositio de CasaFaro con su colección Postales del 2026, versión animada: al hacer scroll cada postal muestra primero el anverso y luego gira para mostrar el reverso. Una ventana de vista previa permite ver cualquier postal, cerrarla o regresar al micrositio. La postal 07 es un regalo: el cuestionario ProQOL 5 en español.">
+<style>
+@font-face{font-family:"Suisse Intl";src:url(fonts/SuisseIntl-Light.otf) format("opentype");font-weight:300;font-display:swap}
+@font-face{font-family:"Suisse Intl";src:url(fonts/SuisseIntl-Regular.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"Suisse Intl";src:url(fonts/SuisseIntl-Medium.otf) format("opentype");font-weight:500;font-display:swap}
+:root{color-scheme:light dark;--table:light-dark(#E2E2E2,#1b1b1b);--ink:light-dark(#000,#f2f2f2);--mute:light-dark(#68696C,#ADAEB2);--red:#FF4A4A;--paper:#fff;--line:light-dark(#ADAEB2,#68696C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--table);color:var(--ink);font:17px/1.55 "Suisse Intl","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--table)}
+.top div{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1240px;margin:0 auto;padding:6px 24px;font-size:16px}
+.top b{font-weight:400}.top nav{display:flex;gap:20px}.top a{display:flex;align-items:center;min-height:44px;text-decoration:none}.top a:hover{text-decoration:underline}
+</style>
+<header class="top"><div><b>casafaro</b><nav aria-label="Atajos"><a href="#indice">Índice</a><a href="#p07">Tu regalo</a></nav></div></header>
+
+<style>
+.hero{max-width:1240px;margin:0 auto;padding:16px 24px 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{margin:0;font-weight:300;font-size:clamp(56px,9vw,128px);line-height:.92;letter-spacing:-.04em}
+.hero .lede{margin:20px 0 0;font-size:clamp(20px,2.2vw,28px);line-height:1.2;letter-spacing:-.015em;max-width:22ch}
+.hero .intro{margin:28px 0 0;max-width:46ch}.hero .intro.two{margin-top:12px}
+.open{margin-top:28px;font:inherit;font-size:16px;padding:12px 20px;min-height:44px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.acts .open{margin:0}.open.main{background:#003C3C;border-color:#003C3C;color:#fff}.open.main:hover{background:var(--red);border-color:var(--red);color:#000}.when{margin:24px 0 0;font-size:14px;color:var(--mute)}
+.open:hover{background:var(--ink);color:var(--table)}
+.env{position:relative;width:min(520px,100%);aspect-ratio:1.45;margin:110px auto 0;perspective:1400px}
+.env .eb,.env .pocket,.env .flap{position:absolute;inset:0}
+.env .eb{background:#F4F4F4;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.env .card{position:absolute;left:7%;right:7%;top:5%;height:88%;background:var(--red);color:#fff;padding:6% 7%;display:flex;flex-direction:column;transition:transform 1.1s cubic-bezier(.2,0,0,1) .55s;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.env .card small{display:flex;justify-content:space-between;font-size:13px}.env .card small em{font-style:normal;color:#000}
+.env .card strong{margin-top:7%;font-weight:300;font-size:clamp(34px,6vw,56px);line-height:.9;letter-spacing:-.04em}
+.env .pocket{z-index:3;background:#fff;clip-path:polygon(0 30%,50% 64%,100% 30%,100% 100%,0 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.env .pocket .to{position:absolute;left:8%;bottom:10%;font-size:13px;color:#68696C;width:44%}
+.env .pocket .to b{display:block;font-weight:400;font-size:17px;color:#000}
+.env .flap{z-index:4;background:#fff;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .7s cubic-bezier(.2,0,0,1),z-index 0s .35s;filter:drop-shadow(0 2px 2px rgba(0,0,0,.1))}
+.env .seal{position:absolute;left:50%;top:48%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--red);display:grid;place-items:center;z-index:5;transition:opacity .3s}
+.env .seal img{width:26px}
+.env.is-open .flap{transform:rotateX(180deg);z-index:0}
+.env.is-open .seal{opacity:0}
+.env.is-open .card{transform:translateY(-27%) rotate(-2deg)}
+.env .card.parcel{background:#003C3C;overflow:hidden;z-index:1;transition-delay:.4s}
+.env.is-open .card.parcel{transform:translate(4%,-56%) rotate(5deg)}
+.parcel .rb{position:absolute;background:#36CDCB}.parcel .v{left:76%;top:0;bottom:0;width:5%}.parcel .h{left:0;right:0;top:15%;height:7%}
+.parcel .bow{position:absolute;left:69.6%;top:1%;width:27%}
+.env .cover::before{content:"";position:absolute;right:3%;top:9%;width:62%;aspect-ratio:900/710;background:url(img/isotype-big.png) center/contain no-repeat;opacity:.22}
+.env .cover>*{position:relative}
+.sp{position:absolute;inset:-34% -6% 0;width:112%;height:134%;z-index:0;overflow:visible;fill:none;stroke:var(--red);pointer-events:none}
+.sp g{transform-box:fill-box;transform-origin:center;transform:scale(0) rotate(-60deg);transition:transform .7s cubic-bezier(.2,1.4,.4,1)}
+.env.is-open .sp g{transform:none}
+.env .estamp{position:absolute;right:6%;bottom:12%;z-index:4;width:56px;height:64px;background:radial-gradient(circle,transparent 2.6px,var(--red) 3px) -4px -4px/8px 8px}
+.env .estamp::after{content:"";position:absolute;inset:4px;background:var(--red) url(img/isotype-white.png) center/60% no-repeat}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:24px}.env{margin-top:130px}}
+</style>
+<section class="hero" aria-labelledby="h">
+<div>
+<h1 id="h">Postales<br>del 2026</h1>
+<p class="lede">Algunos momentos de un año compartido.</p>
+<p class="intro">Somos CasaFaro, una consultoría y think tank interdisciplinario que trabaja para promover el bienestar, los derechos humanos, la justicia social y la construcción de paz.</p>
+<p class="intro two">En este sobre hay ocho postales de nuestro primer año y, en una de ellas, un regalo para ti.</p>
+<div class="acts"><a class="open main" href="#p01">Ver las postales</a><a class="open" href="#p07">Ir al regalo</a></div>
+<p class="when">Ciudad de México, diciembre de 2026</p>
+</div>
+<div class="env" id="env" aria-hidden="true">
+<svg class="sp" viewBox="0 0 580 480" preserveAspectRatio="none"><g stroke-width="4" style="transition-delay:1.1s"><path d="M6 58H50M28 36V80M12.4 42.4L43.6 73.6M12.4 73.6L43.6 42.4"/></g><g stroke-width="2.4" style="transition-delay:1.25s"><path d="M54 8H78M66 -4V20M57.5 -0.5L74.5 16.5M57.5 16.5L74.5 -0.5"/></g><g stroke-width="2" style="transition-delay:1.4s"><path d="M1 124H19M10 115V133M3.6 117.6L16.4 130.4M3.6 130.4L16.4 117.6"/></g><g stroke-width="3" style="transition-delay:1.2s"><path d="M547 28H577M562 13V43M551.4 17.4L572.6 38.6M551.4 38.6L572.6 17.4"/></g><g stroke-width="2" style="transition-delay:1.45s"><path d="M562 96H580M571 87V105M564.6 89.6L577.4 102.4M564.6 102.4L577.4 89.6"/></g></svg>
+<div class="eb"></div>
+<div class="card parcel"><span class="rb v"></span><span class="rb h"></span><img class="bow" src="img/isotype-white.png" alt=""></div>
+<div class="card cover"><small><span>casafaro</span><em>00 / 08</em></small><strong>Postales<br>del 2026</strong></div>
+<div class="pocket"><div class="to">Para:<b>ti</b></div></div>
+<div class="estamp"></div>
+<div class="flap"></div>
+<div class="seal"><img src="img/isotype-white.png" alt=""></div>
+</div>
+</section>
+
+<style>
+.idx{max-width:1240px;margin:0 auto;padding:0 24px 40px}
+.idx ol{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 32px}
+.idx a{display:flex;gap:14px;padding:8px 0;text-decoration:none;font-size:16px}
+.idx a span{color:var(--red)}.idx a:hover{text-decoration:underline}.idx em{font-style:normal;font-size:13px;line-height:1;align-self:center;background:#003C3C;color:#fff;padding:5px 8px;white-space:nowrap;flex:none}
+</style>
+<nav class="idx" id="indice" style="scroll-margin-top:72px" aria-label="Postales de la colección"><ol><li><a href="#p01"><span>01</span>Un año de encuentros</a></li><li><a href="#p02"><span>02</span>Prevención de la violencia laboral</a></li><li><a href="#p03"><span>03</span>Derechos, cuidado y bienestar en el trabajo</a></li><li><a href="#p04"><span>04</span>Autocuidado en contextos de violencia</a></li><li><a href="#p05"><span>05</span>Comprender las condiciones de trabajo</a></li><li><a href="#p06"><span>06</span>Liderar con evidencia y cuidado</a></li><li><a href="#p07"><span>07</span>Un regalo para quienes cuidan<em>Tu regalo</em></a></li><li><a href="#p08"><span>08</span>Lo que nos mueve</a></li></ol></nav>
+
+<style>
+.posts{max-width:1240px;margin:0 auto;padding:0 0 40px}
+.post{position:relative;height:200vh;border-top:1px solid var(--line);scroll-margin-top:0}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;perspective:1800px;overflow:hidden;padding:24px}
+.flipper{position:relative;width:min(560px,86vw,calc((100svh - 120px) * 1000 / 1270));aspect-ratio:1000/1270;transform-style:preserve-3d;transform:rotate(var(--r,0deg)) rotateY(var(--a,0deg));will-change:transform}
+.flipper .face{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flipper .face.back{transform:rotateY(180deg);overflow:hidden}
+.face{position:relative;container-type:inline-size;background:var(--paper);color:#000;box-shadow:0 2px 14px rgba(0,0,0,.16);aspect-ratio:1000/1270;padding:6.4%;display:flex;flex-direction:column;font-size:15px;line-height:1.45}
+.front.red{background:var(--red);color:#fff}.front.red .num{color:#000}
+.ch,.bh{display:flex;justify-content:space-between;align-items:flex-start;font-size:max(13px,2.8cqw);line-height:1.3}
+.num{color:var(--red)}
+.bh>div:first-child{display:flex;flex-direction:column;gap:.2em}
+.hd{margin:5.5cqw 0 4cqw;font-weight:300;font-size:11cqw;line-height:.96;letter-spacing:-.04em}
+.gift{background:#003C3C;color:#fff;overflow:hidden}.gift .num{color:#fff}.gift .ch,.gift h3,.gift p{position:relative}
+.gift h3{margin:8cqw 0 0;width:63cqw;font-weight:300;font-size:10.8cqw;line-height:.96;letter-spacing:-.045em}
+.gift .gt{margin:auto 0 0;font-size:4.6cqw;line-height:1.1;letter-spacing:-.02em}.gift .gd{margin:1.6cqw 0 0;font-size:max(13px,2.8cqw);line-height:1.3;color:#9FE3E1}
+.gift .rb{position:absolute;background:#36CDCB}.gift .v{left:70.6%;top:0;bottom:0;width:5.6%}.gift .h{left:0;right:0;top:62.2%;height:4.4%}
+.gift .bow{position:absolute;left:62%;top:51.1%;width:36%}
+.ph{position:relative;flex:none;width:100%;margin-top:auto;overflow:hidden}.ph.ill{width:91.7%}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cap{margin:1.4cqw 0 0;font-size:max(11px,2.1cqw);line-height:1.35;color:#68696C}.red .cap{color:#fff}
+.stamp{position:relative;width:30cqw;height:17.2cqw;flex:none}
+.pm{position:absolute;z-index:1;left:0;top:.6cqw;width:21.4cqw;transform:rotate(-10deg);color:rgba(0,0,0,.74);overflow:visible;font-family:"Suisse Intl",Helvetica,Arial,sans-serif}
+.perf{position:absolute;right:0;top:0;width:13.2cqw;height:16.8cqw;background:radial-gradient(circle,transparent .45cqw,var(--red) .5cqw) -.6cqw -.6cqw/1.2cqw 1.2cqw}
+.perf div{position:absolute;inset:.7cqw;background:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw}
+.perf img{width:6.6cqw}.perf span{color:#fff;font-size:1.6cqw;letter-spacing:.1em}
+.bt{margin:2.8cqw 0 0;font-weight:400;font-size:max(20px,5cqw);line-height:1.06;letter-spacing:-.025em}
+.tx{margin-top:2.6cqw;display:flex;flex-direction:column;gap:.5em;font-size:max(12.5px,2.55cqw);line-height:1.42;overflow:hidden}
+.tx p{margin:0}
+blockquote{margin:.5em 0 0}blockquote p{font-weight:300;font-size:max(17px,3.6cqw);line-height:1.08;letter-spacing:-.02em}blockquote cite{display:block;margin-top:.4em;font-size:max(11px,2cqw);color:#68696C}
+.sign{font-weight:300;font-size:max(18px,3.8cqw)!important;line-height:1.08;letter-spacing:-.02em}
+.bf{margin-top:auto;padding-top:2.4cqw;border-top:1px solid #000;display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,1fr);gap:3.2cqw;align-items:end}
+.bl2{display:flex;flex-direction:column;gap:1.2cqw;align-items:flex-start}
+.go{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 max(12px,1.6cqw);border:1.5px solid #000;text-decoration:none;font-size:max(14px,2.4cqw)}
+.go:hover{background:#000;color:#fff}.go.big:hover{background:var(--red);border-color:var(--red);color:#000}.go.big{background:#003C3C;border-color:#003C3C;color:#fff;font-size:max(15px,2.6cqw);min-height:52px;padding:0 max(12px,2.4cqw)}.pie b{display:block;font-weight:400;color:#000;font-size:max(13px,2.6cqw)}
+.pie{font-size:max(12px,2.2cqw);line-height:1.3;color:#68696C}
+.addr{border-left:1px solid #ADAEB2;padding-left:3.2cqw;display:flex;flex-direction:column;font-size:max(12px,2.1cqw);color:#68696C}
+.addr b{display:block;font-weight:400;color:#000;font-size:max(13px,2.6cqw)}
+.post .num-cue{position:absolute;left:24px;top:16px;font-size:13px;color:var(--mute);z-index:5}
+@media(max-width:860px){.posts{padding:0 0 24px}.stage{padding:16px 16px 72px}}
+@media (prefers-reduced-motion:reduce){.post{height:auto;padding:56px 0 72px}.stage{position:relative;height:auto;padding:0 0 56px;perspective:none}.flipper{transform:rotate(var(--r,0deg))}.flipper .face.back{display:none}}
+</style>
+<main class="posts" aria-label="Las postales">
+
+<template id="stamp-tpl"><svg class="pm" viewBox="-44 0 214 150"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="112" cy="75" r="56"/><circle cx="112" cy="75" r="40"/><path d="M-40 52 q10 -8 20 0 t20 0 t20 0 t20 0"/><path d="M-40 75 q10 -8 20 0 t20 0 t20 0 t20 0"/><path d="M-40 98 q10 -8 20 0 t20 0 t20 0 t20 0"/></g><defs><path id="arc" d="M64 75 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0"/></defs><text font-size="11.5" letter-spacing="1.6" fill="currentColor"><textPath href="#arc" startOffset="2%">CIUDAD DE MÉXICO · POSTALES DEL 2026 ·</textPath></text><text x="112" y="72" text-anchor="middle" font-size="15" font-weight="500" fill="currentColor">DIC</text><text x="112" y="90" text-anchor="middle" font-size="15" font-weight="500" fill="currentColor">2026</text></svg><div class="perf"><div><img src="img/isotype-white.png" alt=""><span>2026</span></div></div></template>
+
+<section class="post" id="p01" aria-label="Postal 1 de 8: Un año de encuentros">
+<div class="stage">
+<div class="flipper" style="--r:0.9deg">
+<div class="face front"><div class="ch"><span>casafaro</span><span class="num">01 / 08</span></div>
+<h3 class="hd">Un año de encuentros</h3>
+<div class="ph" style="aspect-ratio:872/632"><img src="img/01.jpg" alt="Sesión de formación en un auditorio" style="object-position:50% 50%"></div>
+<p class="cap">Fotografía: archivo CasaFaro, 2026</p></div>
+<div class="face back">
+<div class="bh"><div><span>Postales del 2026</span><span class="num">01 / 08</span></div><div class="stamp" data-stamp></div></div>
+<h3 class="bt">Un año de encuentros</h3>
+<div class="tx"><p>Nuestro primer año fue posible gracias a las personas e instituciones que nos abrieron sus espacios. Trabajamos con personas servidoras públicas, estudiantes y profesionales del derecho, personas defensoras de derechos humanos, periodistas y equipos de trabajo de empresas de distintos sectores.</p><p>Compartimos experiencias de formación, reflexión y colaboración con quienes, desde distintos ámbitos, enfrentan desafíos individuales y colectivos. Conocer sus realidades y contribuir a su bienestar es parte de lo que da sentido a nuestro trabajo.</p><p>Esperamos que el próximo año nos permita seguir construyendo estos espacios y encontrarnos con más personas.</p></div>
+<div class="bf"><div class="bl2"><span class="pie">De:<b>CasaFaro</b></span></div><div class="addr">Para:<b>ti</b></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="post" id="p02" aria-label="Postal 2 de 8: Prevención de la violencia laboral">
+<div class="stage">
+<div class="flipper" style="--r:-0.9deg">
+<div class="face front"><div class="ch"><span>casafaro</span><span class="num">02 / 08</span></div>
+<h3 class="hd">Reconocer y prevenir las violencias</h3>
+<div class="ph ill" style="aspect-ratio:887/775"><img src="img/02.png" alt="Escalera negra de cinco peldaños que desciende de izquierda a derecha y termina en una rampa diagonal" style="object-position:0 0"></div>
+<p class="cap">Escalera de la violencia. Herramienta desarrollada por Víctor Manuel Pérez Cobos</p></div>
+<div class="face back">
+<div class="bh"><div><span>Postales del 2026</span><span class="num">02 / 08</span></div><div class="stamp" data-stamp></div></div>
+<h3 class="bt">Prevención de la violencia laboral</h3>
+<div class="tx"><p>¿Qué conductas reconocemos como violencia en el trabajo? ¿Cuáles hemos aprendido a normalizar? ¿Qué podemos hacer, individual y colectivamente, para prevenirlas?</p><p>Estas preguntas orientaron los espacios de formación que compartimos con equipos de trabajo este año. Utilizamos la escalera de la violencia como una herramienta para reconocer sus distintas manifestaciones y reflexionar sobre nuestras propias prácticas y relaciones laborales.</p><p>Gracias, en especial, a Víctor Manuel Pérez Cobos por compartir con nosotros su herramienta y acompañarnos en los primeros pasos de CasaFaro.</p></div>
+<div class="bf"><div class="bl2"><span class="pie">De:<b>CasaFaro</b></span></div><div class="addr">Para:<b>ti</b></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="post" id="p03" aria-label="Postal 3 de 8: Derechos, cuidado y bienestar en el trabajo">
+<div class="stage">
+<div class="flipper" style="--r:0.9deg">
+<div class="face front"><div class="ch"><span>casafaro</span><span class="num">03 / 08</span></div>
+<h3 class="hd">El trabajo como espacio de cuidado y cambio social</h3>
+<div class="ph" style="aspect-ratio:872/640"><img src="img/03.jpg" alt="Oficina con personas trabajando junto a una ventana" style="object-position:50% 45%"></div>
+<p class="cap">Fotografía: A2RC Architects</p></div>
+<div class="face back">
+<div class="bh"><div><span>Postales del 2026</span><span class="num">03 / 08</span></div><div class="stamp" data-stamp></div></div>
+<h3 class="bt">Derechos, cuidado y bienestar en el trabajo</h3>
+<div class="tx"><p>El trabajo es un espacio clave de acción y cambio social. En él pasamos buena parte de nuestras vidas y lo que ahí experimentamos repercute en nuestro bienestar, nuestras relaciones, nuestras familias y comunidades.</p><p>En abril llevamos esta conversación a un webinar abierto con la Facultad Libre de Derecho de Monterrey, en el que exploramos las implicaciones del derecho al cuidado, reconocido por la Corte Interamericana de Derechos Humanos en 2025, y su relación con otras obligaciones nacionales e internacionales en materia de derechos humanos y trabajo.</p><p>Las empresas también tienen responsabilidades en materia de derechos humanos y un papel importante en la construcción de sociedades más justas. Por eso, desde CasaFaro trabajamos con el sector público y privado para promover formas de organización y gestión que incorporen el cuidado y el bienestar de las personas.</p></div>
+<div class="bf"><div class="bl2"><a class="go" href="https://www.youtube.com/watch?v=wBOEE5GTQM4" target="_blank" rel="noopener">Mira la grabación →</a></div><div class="addr">Para:<b>ti</b></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="post" id="p04" aria-label="Postal 4 de 8: Autocuidado en contextos de violencia">
+<div class="stage">
+<div class="flipper" style="--r:-0.9deg">
+<div class="face front"><div class="ch"><span>casafaro</span><span class="num">04 / 08</span></div>
+<h3 class="hd">Sostener el bienestar de quienes trabajan frente a la violencia</h3>
+<div class="ph" style="aspect-ratio:1025/672"><img src="img/04.jpg" alt="Fotografía de Lucinda Bunnen: las manos de Nellie Mae Rowe escriben en una libreta" style="object-position:50% 50%"></div>
+<p class="cap">Lucinda Bunnen, Nellie Mae Rowe's Hands, New York City, 2006. © Lucinda Bunnen</p></div>
+<div class="face back">
+<div class="bh"><div><span>Postales del 2026</span><span class="num">04 / 08</span></div><div class="stamp" data-stamp></div></div>
+<h3 class="bt">Autocuidado en contextos de violencia</h3>
+<div class="tx"><p>El trabajo de periodistas y personas defensoras de derechos humanos en contextos de violencia puede tener efectos importantes en su salud, su bienestar y sus relaciones.</p><p>En julio, junto con el Resilience Fund de la Global Initiative Against Transnational Organized Crime, facilitamos un taller para explorar estos efectos y compartir herramientas para la construcción de un plan de autocuidado.</p><p>Promover el autocuidado implica también construir colectivamente las condiciones que lo hacen posible. Desde CasaFaro queremos contribuir a que el cuidado sea una responsabilidad compartida.</p></div>
+<div class="bf"><div class="bl2"><a class="go" href="https://www.youtube.com/watch?v=JNKEFSCh0cA" target="_blank" rel="noopener">Mira la sesión →</a></div><div class="addr">Para:<b>ti</b></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="post" id="p05" aria-label="Postal 5 de 8: Comprender las condiciones de trabajo">
+<div class="stage">
+<div class="flipper" style="--r:0.9deg">
+<div class="face front"><div class="ch"><span>casafaro</span><span class="num">05 / 08</span></div>
+<h3 class="hd">El cumplimiento normativo es el punto de partida.</h3>
+<div class="ph" style="aspect-ratio:872/640"><img src="img/05.jpg" alt="Equipo trabajando en una cocina profesional" style="object-position:50% 50%"></div>
+<p class="cap">Fotografía: Graydon Herriott para Eater LA, 2024</p></div>
+<div class="face back">
+<div class="bh"><div><span>Postales del 2026</span><span class="num">05 / 08</span></div><div class="stamp" data-stamp></div></div>
+<h3 class="bt">Comprender las condiciones de trabajo</h3>
+<div class="tx"><p>Este año acompañamos a una empresa del sector restaurantero en la aplicación de la NOM-035 en sus distintos centros de trabajo. Esta norma busca identificar y prevenir los factores de riesgo psicosocial y promover un entorno organizacional favorable.</p><p>Los diagnósticos organizacionales nos permiten conocer las condiciones laborales, identificar las necesidades de las personas y orientar decisiones sobre la organización del trabajo y las relaciones laborales.</p><p>Desde CasaFaro entendemos el cumplimiento normativo como una oportunidad para impulsar cambios que favorezcan el bienestar colectivo y construir espacios de trabajo donde las relaciones se sostengan en el respeto, el cuidado y la dignidad de las personas.</p></div>
+<div class="bf"><div class="bl2"><span class="pie">De:<b>CasaFaro</b></span></div><div class="addr">Para:<b>ti</b></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="post" id="p06" aria-label="Postal 6 de 8: Liderar con evidencia y cuidado">
+<div class="stage">
+<div class="flipper" style="--r:-0.9deg">
+<div class="face front"><div class="ch"><span>casafaro</span><span class="num">06 / 08</span></div>
+<h3 class="hd">Fortalecer las capacidades de las instituciones de justicia.</h3>
+<div class="ph" style="aspect-ratio:872/570"><img src="img/06.jpg" alt="Grupo completo del programa de formación con la Fiscalía General de Justicia del Estado de Nuevo León" style="object-position:50% 50%"></div>
+<p class="cap">Fotografía: archivo CasaFaro, 2026</p></div>
+<div class="face back">
+<div class="bh"><div><span>Postales del 2026</span><span class="num">06 / 08</span></div><div class="stamp" data-stamp></div></div>
+<h3 class="bt">Liderar con evidencia y cuidado</h3>
+<div class="tx"><p>Entre septiembre y noviembre acompañamos a 46 integrantes del personal directivo de la Fiscalía General de Justicia del Estado de Nuevo León en un programa de formación orientado al fortalecimiento de sus capacidades de liderazgo, gestión y toma de decisiones.</p><p>Exploramos cómo los procesos cognitivos y emocionales influyen en nuestras decisiones, cómo utilizar la evidencia para comprender problemas institucionales y cómo ejercer un liderazgo que reconozca las necesidades y el bienestar de los equipos de trabajo.</p><p>A lo largo del programa, el personal directivo diseñó propuestas de intervención para atender desafíos reales de gestión en sus propios espacios de trabajo.</p><p>Desde CasaFaro creemos que fortalecer las instituciones de justicia implica también fortalecer y cuidar a las personas que las integran.</p><blockquote><p>«Me voy mejor de como llegué.»</p><cite>Persona directiva, Fiscalía de Nuevo León</cite></blockquote></div>
+<div class="bf"><div class="bl2"><span class="pie">De:<b>CasaFaro</b></span></div><div class="addr">Para:<b>ti</b></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="post" id="p07" aria-label="Postal 7 de 8: Un regalo para quienes cuidan">
+<div class="stage">
+<div class="flipper" style="--r:0.9deg">
+<div class="face front gift"><span class="rb v"></span><span class="rb h"></span><img class="bow" src="img/isotype-white.png" alt=""><div class="ch"><span>casafaro</span><span class="num">07 / 08</span></div><h3>Un regalo para quienes cuidan</h3><p class="gt">ProQOL 5<br>Ahora en español</p><p class="gd">Para: ti &nbsp;·&nbsp; De: CasaFaro</p></div>
+<div class="face back">
+<div class="bh"><div><span>Postales del 2026</span><span class="num">07 / 08</span></div><div class="stamp" data-stamp></div></div>
+<h3 class="bt">La calidad de vida profesional</h3>
+<div class="tx"><p>Cuidar y acompañar a otras personas puede ser una fuente de satisfacción y sentido, pero también puede tener efectos importantes en nuestra salud y bienestar.</p><p>Por eso queremos regalarte nuestra traducción al español del ProQOL 5 (Professional Quality of Life Scale), una herramienta que permite explorar tres dimensiones de la calidad de vida profesional: la satisfacción por compasión, el desgaste profesional y el estrés traumático secundario.</p><p>Con la autorización del Center for Victims of Torture para traducirla, la ponemos a disposición de personas, equipos y organizaciones de distintos sectores, de forma gratuita.</p><p>No es un diagnóstico. Es una pausa para mirar cómo estás, reconocer lo que necesitas y conversar sobre tu bienestar. Ojalá te ayude a cuidarte más y mejor.</p></div>
+<div class="bf"><div class="bl2"><a class="go big" href="https://casafaro.mx/recursos/proqol5/" target="_blank" rel="noopener">Abre tu regalo →</a></div><div class="addr">Para:<b>ti</b></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="post" id="p08" aria-label="Postal 8 de 8: Lo que nos mueve">
+<div class="stage">
+<div class="flipper" style="--r:-0.9deg">
+<div class="face front red"><div class="ch"><span>casafaro</span><span class="num">08 / 08</span></div>
+<h3 class="hd">Gracias por construir con nosotros.</h3>
+<div class="ph" style="aspect-ratio:872/760"><img src="img/08.jpg" alt="Fabiola, Fer y Melissa, equipo de CasaFaro, sonríen a la cámara" style="object-position:50% 50%"></div>
+<p class="cap">Fotografía: archivo CasaFaro</p></div>
+<div class="face back">
+<div class="bh"><div><span>Postales del 2026</span><span class="num">08 / 08</span></div><div class="stamp" data-stamp></div></div>
+<h3 class="bt">Lo que nos mueve</h3>
+<div class="tx"><p>Creemos que la construcción de sociedades más justas y pacíficas también comienza en los espacios que habitamos todos los días, en las decisiones que tomamos, en las condiciones que generamos para otras personas y en nuestras formas de relacionarnos.</p><p>Este primer año de CasaFaro nos permitió llevar esa convicción a la práctica, aprender de otras personas y descubrir nuevas posibilidades de colaboración.</p><p>Gracias a quienes confiaron en nuestro trabajo, nos compartieron sus experiencias, nos hicieron preguntas y nos acompañaron en los primeros pasos de este proyecto.</p><p>Deseamos que este cierre de año nos encuentre con tiempo para descansar, disfrutar de nuestros afectos y cuidar aquello que nos importa.</p><p>Esperamos seguir encontrándonos y compartiendo nuevos proyectos en 2027.</p><p>Con cariño,</p><p class="sign">Fabiola, Fer y Melissa</p></div>
+<div class="bf"><div class="bl2"><span class="pie">De:<b>CasaFaro</b></span></div><div class="addr">Para:<b>ti</b></div></div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<style>
+.end{max-width:1240px;margin:0 auto;padding:48px 24px 72px;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;gap:24px 64px;justify-content:space-between;align-items:end}
+.end p{margin:0;font-weight:300;font-size:clamp(32px,4.6vw,60px);line-height:1;letter-spacing:-.035em;max-width:16ch}
+.end a{font-size:18px}
+</style>
+<footer class="end">
+<p>Gracias por leernos. Nos vemos en 2027.</p>
+<a href="https://casafaro.mx">casafaro.mx</a>
+</footer>
+
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const env=document.getElementById('env');
+const openEnv=()=>env.classList.add('is-open');
+if(reduce) openEnv(); else setTimeout(openEnv,900);
+
+document.querySelectorAll('[data-stamp]').forEach(s=>s.appendChild(document.getElementById('stamp-tpl').content.cloneNode(true)));
+
+const posts=[...document.querySelectorAll('.post')];
+const update=()=>{
+  const vh=innerHeight;
+  for(const p of posts){
+    const span=p.offsetHeight-vh;
+    const t=Math.min(1,Math.max(0,-p.getBoundingClientRect().top/span));
+    const k=Math.min(1,Math.max(0,(t-.35)/.45));
+    p.querySelector('.flipper').style.setProperty('--a',(k*180).toFixed(1)+'deg');
+  }
+};
+if(!reduce){
+  let busy=false;
+  const req=()=>{if(!busy){busy=true;requestAnimationFrame(()=>{busy=false;update();});}};
+  addEventListener('scroll',req,{passive:true});
+  addEventListener('resize',req);
+  update();
+}
+
+document.addEventListener('click',ev=>{
+  const a=ev.target.closest('a[href^="#"]');
+  if(!a) return;
+  const s=document.querySelector(a.getAttribute('href'));
+  if(!s) return;
+  ev.preventDefault();
+  s.scrollIntoView({behavior:reduce?'auto':'smooth'});
+});
+})();
+</script>
+</body>
+</html>
