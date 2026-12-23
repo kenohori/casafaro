@@ -116,7 +116,7 @@ a{color:inherit}
 .perf div{position:absolute;inset:.7cqw;background:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw}
 .perf img{width:6.6cqw}.perf span{color:#fff;font-size:1.6cqw;letter-spacing:.1em}
 .bt{margin:2.8cqw 0 0;font-weight:400;font-size:max(20px,5cqw);line-height:1.06;letter-spacing:-.025em}
-.tx{margin-top:2.6cqw;display:flex;flex-direction:column;gap:.5em;font-size:max(12.5px,2.55cqw);line-height:1.42;overflow:hidden}
+.tx{margin-top:2.6cqw;display:flex;flex-direction:column;gap:.5em;font-size:max(12.5px,2.55cqw);line-height:1.42;overflow:hidden;padding-bottom:2px}
 .tx p{margin:0}
 blockquote{margin:.5em 0 0}blockquote p{font-weight:300;font-size:max(17px,3.6cqw);line-height:1.08;letter-spacing:-.02em}blockquote cite{display:block;margin-top:.4em;font-size:max(11px,2cqw);color:#68696C}
 .sign{font-weight:300;font-size:max(18px,3.8cqw)!important;line-height:1.08;letter-spacing:-.02em}
@@ -129,7 +129,24 @@ blockquote{margin:.5em 0 0}blockquote p{font-weight:300;font-size:max(17px,3.6cq
 .addr b{display:block;font-weight:400;color:#000;font-size:max(13px,2.6cqw)}
 .post .num-cue{position:absolute;left:24px;top:16px;font-size:13px;color:var(--mute);z-index:5}
 @media(max-width:860px){.posts{padding:0 0 24px}.stage{padding:16px 16px 72px}}
-@media (prefers-reduced-motion:reduce){.post{height:auto;padding:56px 0 72px}.stage{position:relative;height:auto;padding:0 0 56px;perspective:none}.flipper{transform:rotate(var(--r,0deg))}.flipper .face.back{display:none}}
+.flip{display:none;margin:0}
+/* Below the full 560px card size, let the card grow with its text. It still
+   flips on scroll; if the whole card fits, it keeps the sticky scroll flip. */
+@media (max-width:651px), (max-height:855px), (prefers-reduced-motion:reduce){
+  .post{height:auto;scroll-margin-top:72px}
+  .stage{position:relative;height:auto;padding:24px 16px 20px;overflow:visible;gap:16px}
+  .flipper{display:grid;width:min(560px,100%);height:auto;aspect-ratio:auto;will-change:auto}
+  .flipper .face{position:relative;grid-area:1/1;width:100%;height:auto;aspect-ratio:auto;align-self:stretch}
+  .tx{overflow:visible;padding-bottom:.25em}
+}
+.compact-sticky .post{height:200vh}
+.compact-sticky .stage{position:sticky;top:0;height:100svh;padding:var(--header-h,56px) 16px 0;overflow:hidden;gap:0}
+@media (prefers-reduced-motion:reduce){
+  .post{scroll-margin-top:72px}
+  .flipper{transform:rotate(var(--r,0deg))}
+  .post.is-flipped .flipper{transform:rotate(var(--r,0deg)) rotateY(180deg)}
+  .flip{display:inline-flex}
+}
 </style>
 <main class="posts" aria-label="Las postales">
 
@@ -145,7 +162,7 @@ blockquote{margin:.5em 0 0}blockquote p{font-weight:300;font-size:max(17px,3.6cq
 <div class="face back">
 <div class="bh"><div><span>Postales del 2026</span><span class="num">01 / 08</span></div><div class="stamp" data-stamp></div></div>
 <h3 class="bt">Un año de encuentros</h3>
-<div class="tx"><p>Nuestro primer año fue posible gracias a las personas e instituciones que nos abrieron sus espacios. Trabajamos con personas servidoras públicas, estudiantes y profesionales del derecho, personas defensoras de derechos humanos, periodistas y equipos de trabajo de empresas de distintos sectores.</p><p>Compartimos experiencias de formación, reflexión y colaboración con quienes, desde distintos ámbitos, enfrentan desafíos individuales y colectivos. Conocer sus realidades y contribuir a su bienestar es parte de lo que da sentido a nuestro trabajo.</p><p>Esperamos que el próximo año nos permita seguir construyendo estos espacios y encontrarnos con más personas.</p></div>
+<div class="tx"><p>Nuestro primer año fue posible gracias a las personas e instituciones que nos abrieron sus espacios. Trabajamos con personas servidoras públicas, estudiantes y quienes ejercen el derecho, personas defensoras de derechos humanos, periodistas y equipos de trabajo de empresas de distintos sectores.</p><p>Compartimos experiencias de formación, reflexión y colaboración con quienes, desde distintos ámbitos, enfrentan desafíos individuales y colectivos. Conocer sus realidades y contribuir a su bienestar es parte de lo que da sentido a nuestro trabajo.</p><p>Esperamos que el próximo año nos permita seguir construyendo estos espacios y encontrarnos con más personas.</p></div>
 <div class="bf"><div class="bl2"><span class="pie">De:<b>CasaFaro</b></span></div><div class="addr">Para:<b>ti</b></div></div>
 </div>
 </div>
@@ -162,7 +179,7 @@ blockquote{margin:.5em 0 0}blockquote p{font-weight:300;font-size:max(17px,3.6cq
 <div class="face back">
 <div class="bh"><div><span>Postales del 2026</span><span class="num">02 / 08</span></div><div class="stamp" data-stamp></div></div>
 <h3 class="bt">Prevención de la violencia laboral</h3>
-<div class="tx"><p>¿Qué conductas reconocemos como violencia en el trabajo? ¿Cuáles hemos aprendido a normalizar? ¿Qué podemos hacer, individual y colectivamente, para prevenirlas?</p><p>Estas preguntas orientaron los espacios de formación que compartimos con equipos de trabajo este año. Utilizamos la escalera de la violencia como una herramienta para reconocer sus distintas manifestaciones y reflexionar sobre nuestras propias prácticas y relaciones laborales.</p><p>Gracias, en especial, a Víctor Manuel Pérez Cobos por compartir con nosotros su herramienta y acompañarnos en los primeros pasos de CasaFaro.</p></div>
+<div class="tx"><p>¿Qué conductas reconocemos como violencia en el trabajo? ¿Cuáles hemos aprendido a normalizar? ¿Qué podemos hacer, individual y colectivamente, para prevenirlas?</p><p>Estas preguntas orientaron los espacios de formación que compartimos con equipos de trabajo este año. Utilizamos la escalera de la violencia como una herramienta para reconocer sus distintas manifestaciones y reflexionar sobre nuestras propias prácticas y relaciones laborales.</p><p>Gracias, en especial, a Víctor Manuel Pérez Cobos por compartir su herramienta con CasaFaro y acompañarnos en los primeros pasos del proyecto.</p></div>
 <div class="bf"><div class="bl2"><span class="pie">De:<b>CasaFaro</b></span></div><div class="addr">Para:<b>ti</b></div></div>
 </div>
 </div>
@@ -255,7 +272,7 @@ blockquote{margin:.5em 0 0}blockquote p{font-weight:300;font-size:max(17px,3.6cq
 <div class="stage">
 <div class="flipper" style="--r:-0.9deg">
 <div class="face front red"><div class="ch"><span>casafaro</span><span class="num">08 / 08</span></div>
-<h3 class="hd">Gracias por construir con nosotros.</h3>
+<h3 class="hd">Gracias por construir con CasaFaro.</h3>
 <div class="ph" style="aspect-ratio:872/760"><img src="img/08.jpg" alt="Fabiola, Fer y Melissa, equipo de CasaFaro, sonríen a la cámara" style="object-position:50% 50%"></div>
 <p class="cap">Fotografía: archivo CasaFaro</p></div>
 <div class="face back">
@@ -282,30 +299,133 @@ blockquote{margin:.5em 0 0}blockquote p{font-weight:300;font-size:max(17px,3.6cq
 
 <script>
 (()=>{
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduceQuery=matchMedia('(prefers-reduced-motion: reduce)');
+const compactQuery=matchMedia('(max-width:651px), (max-height:855px), (prefers-reduced-motion: reduce)');
+const root=document.documentElement;
+const header=document.querySelector('.top');
+const reduce=reduceQuery.matches;
 const env=document.getElementById('env');
 const openEnv=()=>env.classList.add('is-open');
 if(reduce) openEnv(); else setTimeout(openEnv,900);
 
-document.querySelectorAll('[data-stamp]').forEach(s=>s.appendChild(document.getElementById('stamp-tpl').content.cloneNode(true)));
+const posts=[...document.querySelectorAll('.post')].map(p=>{
+  const stage=p.querySelector('.stage');
+  const front=p.querySelector('.face.front');
+  const back=p.querySelector('.face.back');
+  const flipper=p.querySelector('.flipper');
+  const label=p.getAttribute('aria-label')||'postal';
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='open flip';
+  if(!flipper.id) flipper.id=p.id+'-card';
+  button.setAttribute('aria-controls',flipper.id);
+  stage.appendChild(button);
+  const card={p,stage,front,back,flipper,button,label,flipped:null,padTop:0,flowStart:0,flowEnd:0};
+  card.setSide=(showBack)=>{
+    if(card.flipped===showBack) return;
+    card.flipped=showBack;
+    p.classList.toggle('is-flipped',showBack);
+    front.inert=showBack;
+    back.inert=!showBack;
+    button.textContent=showBack?'Ver anverso':'Ver reverso';
+    button.setAttribute('aria-label',(showBack?'Ver el anverso de la ':'Ver el reverso de la ')+label);
+  };
+  button.addEventListener('click',()=>{
+    if(reduceQuery.matches) card.setSide(!card.flipped);
+  });
+  card.setSide(false);
+  return card;
+});
 
-const posts=[...document.querySelectorAll('.post')];
+document.querySelectorAll('[data-stamp]').forEach((s,i)=>{
+  const fragment=document.getElementById('stamp-tpl').content.cloneNode(true);
+  fragment.querySelectorAll('[id]').forEach(el=>{el.id=el.id+'-'+(i+1);});
+  fragment.querySelectorAll('textPath[href]').forEach(tp=>{
+    tp.setAttribute('href','#'+tp.getAttribute('href').slice(1)+'-'+(i+1));
+  });
+  s.appendChild(fragment);
+});
+
+let mode='';
 const update=()=>{
+  if(mode==='reduce') return;
   const vh=innerHeight;
-  for(const p of posts){
-    const span=p.offsetHeight-vh;
-    const t=Math.min(1,Math.max(0,-p.getBoundingClientRect().top/span));
-    const k=Math.min(1,Math.max(0,(t-.35)/.45));
-    p.querySelector('.flipper').style.setProperty('--a',(k*180).toFixed(1)+'deg');
+  for(const card of posts){
+    let k;
+    if(mode==='flow'){
+      const top=card.stage.getBoundingClientRect().top+card.padTop;
+      k=Math.min(1,Math.max(0,(card.flowStart-top)/(card.flowStart-card.flowEnd)));
+    }else{
+      const span=card.p.offsetHeight-vh;
+      const t=Math.min(1,Math.max(0,-card.p.getBoundingClientRect().top/span));
+      k=Math.min(1,Math.max(0,(t-.35)/.45));
+    }
+    card.flipper.style.setProperty('--a',(k*180).toFixed(1)+'deg');
+    card.setSide(k>=.5);
   }
 };
-if(!reduce){
-  let busy=false;
-  const req=()=>{if(!busy){busy=true;requestAnimationFrame(()=>{busy=false;update();});}};
-  addEventListener('scroll',req,{passive:true});
-  addEventListener('resize',req);
+const refreshLayout=()=>{
+  const reduced=reduceQuery.matches;
+  const compact=compactQuery.matches;
+  root.style.setProperty('--header-h',header.offsetHeight+'px');
+  root.classList.remove('compact-sticky');
+  let stickyCompact=false;
+  if(compact && !reduced){
+    const available=innerHeight-header.offsetHeight;
+    const perspective=parseFloat(getComputedStyle(posts[0].stage).perspective);
+    const tallest=Math.max(...posts.map(c=>{
+      const w=c.flipper.offsetWidth;
+      const h=c.flipper.offsetHeight;
+      return Number.isFinite(perspective)?h*perspective/(perspective-w/2):h;
+    }));
+    if(tallest+8<=available){
+      stickyCompact=true;
+      root.classList.add('compact-sticky');
+    }
+  }
+  const flow=compact && !reduced && !stickyCompact;
+  const nextMode=reduced?'reduce':flow?'flow':'sticky';
+  const travel=Math.min(180,Math.max(96,innerHeight*.18));
+  for(const card of posts){
+    let margin=0;
+    if(reduced){
+      margin=72;
+    }else if(flow){
+      card.padTop=parseFloat(getComputedStyle(card.stage).paddingTop)||0;
+      const h=card.flipper.offsetHeight;
+      card.flowEnd=Math.max(header.offsetHeight+12,innerHeight-16-h);
+      card.flowStart=card.flowEnd+travel;
+      margin=Math.max(0,card.flowStart-(card.stage.offsetTop+card.padTop));
+    }
+    card.p.style.scrollMarginTop=margin+'px';
+  }
+  if(nextMode!==mode){
+    mode=nextMode;
+    posts.forEach(card=>card.setSide(false));
+  }
   update();
-}
+};
+let busy=false;
+const req=()=>{if(!busy){busy=true;requestAnimationFrame(()=>{busy=false;update();});}};
+let resizeBusy=false;
+const refresh=()=>{if(!resizeBusy){resizeBusy=true;requestAnimationFrame(()=>{resizeBusy=false;refreshLayout();});}};
+addEventListener('scroll',req,{passive:true});
+addEventListener('resize',refresh);
+const listen=(q,fn)=>{if(q.addEventListener) q.addEventListener('change',fn); else q.addListener(fn);};
+listen(compactQuery,refreshLayout);
+listen(reduceQuery,refreshLayout);
+refreshLayout();
+const initialHash=location.hash;
+const goToHash=()=>{
+  if(!initialHash || location.hash!==initialHash) return;
+  const target=document.querySelector(initialHash);
+  if(target) target.scrollIntoView();
+};
+goToHash();
+document.fonts.ready.then(()=>{
+  refreshLayout();
+  goToHash();
+});
 
 document.addEventListener('click',ev=>{
   const a=ev.target.closest('a[href^="#"]');
@@ -313,7 +433,7 @@ document.addEventListener('click',ev=>{
   const s=document.querySelector(a.getAttribute('href'));
   if(!s) return;
   ev.preventDefault();
-  s.scrollIntoView({behavior:reduce?'auto':'smooth'});
+  s.scrollIntoView({behavior:reduceQuery.matches?'auto':'smooth'});
 });
 })();
 </script>
