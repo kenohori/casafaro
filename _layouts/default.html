@@ -1,15 +1,35 @@
 <!doctype html>
-<html lang="es">
+{% assign lang = page.lang | default: "es" %}
+{% assign prefix = "" %}
+{% if lang == "en" %}{% assign prefix = "/en" %}{% endif %}
+<html lang="{{ lang }}">
 	{% include head.html %}
   <body>
 	<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
 		<div class="container">
-			<a class="navbar-brand" href="{{ site.baseurl }}/"><img src="{{ site.baseurl }}/img/logo-texto-rojo.svg" style="height: 35px; margin-top: -5px;" /></a>
+			<a class="navbar-brand" href="{{ site.baseurl }}{{ prefix }}/"><img src="{{ site.baseurl }}/img/logo-texto-rojo.svg" style="height: 35px; margin-top: -5px;" /></a>
 			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
 				<span class="navbar-toggler-icon"></span>
 			</button>
 			<div class="collapse navbar-collapse" id="navbarNav">
 				<ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+					{% if lang == "en" %}
+					<li class="nav-item">
+						<a class="nav-link{% if page.url == '/en/' %} active{% endif %}" href="{{ site.baseurl }}/en/">Home</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link{% if page.url contains '/en/ourwork' %} active{% endif %}" href="{{ site.baseurl }}/en/ourwork">What we do</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link{% if page.url contains '/en/about' %} active{% endif %}" href="{{ site.baseurl }}/en/about">About us</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link{% if page.url contains '/en/recursos' %} active{% endif %}" href="{{ site.baseurl }}/en/recursos">Resources</a>
+					</li>
+					<li class="nav-item">
+						<a class="btn btn-cf btn-cf-red btn-sm nav-cta" href="{{ site.baseurl }}/en/contact">Contact</a>
+					</li>
+					{% else %}
 					<li class="nav-item">
 						<a class="nav-link{% if page.url == '/' %} active{% endif %}" href="{{ site.baseurl }}/">Inicio</a>
 					</li>
@@ -25,6 +45,18 @@
 					<li class="nav-item">
 						<a class="btn btn-cf btn-cf-red btn-sm nav-cta" href="{{ site.baseurl }}/contact">Contacto</a>
 					</li>
+					{% endif %}
+					{% if page.lang_toggle_url %}
+					<li class="nav-item lang-switch" aria-label="{% if lang == 'en' %}Language{% else %}Idioma{% endif %}">
+						{% if lang == "en" %}
+						<a class="lang-link" href="{{ site.baseurl }}{{ page.lang_toggle_url }}">Esp</a>
+						<span class="lang-current">Eng</span>
+						{% else %}
+						<span class="lang-current">Esp</span>
+						<a class="lang-link" href="{{ site.baseurl }}{{ page.lang_toggle_url }}">Eng</a>
+						{% endif %}
+					</li>
+					{% endif %}
 				</ul>
 			</div>
 		</div>

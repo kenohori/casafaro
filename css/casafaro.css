@@ -1021,3 +1021,28 @@ body {
     top: 92px;
   }
 }
+
+/* ---------- Language switch ---------- */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.lang-switch .lang-link,
+.lang-switch .lang-current {
+  padding: 2px 6px;
+}
+.lang-switch .lang-current {
+  color: #FF303F;
+}
+.lang-switch .lang-link {
+  color: #68696C;
+  text-decoration: none;
+}
+.lang-switch .lang-link:hover {
+  color: #FF303F;
+  text-decoration: underline;
+}

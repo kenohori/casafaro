@@ -5,6 +5,7 @@ description: >-
   Acompañamos a organizaciones públicas, privadas y de la sociedad civil a
   prevenir riesgos psicosociales, fortalecer el bienestar y construir culturas
   de cuidado.
+lang_toggle_url: /en/ourwork/
 ---
 
 <section id="empresas" class="section section-white">

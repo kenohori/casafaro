@@ -4,6 +4,7 @@ title: Quiénes somos
 description: >-
   Equipo interdisciplinario que integra investigación, innovación social y
   trabajo territorial con sensibilidad al trauma y rigor metodológico.
+lang_toggle_url: /en/about/
 ---
 
 <div class="row align-items-center g-5 py-5" id="nosotros">

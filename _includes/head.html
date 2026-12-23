@@ -10,6 +10,15 @@
     <title>{{ full_title | escape }}</title>
     <meta name="description" content="{{ page_description | escape }}">
     <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+    {% if page.lang_toggle_url %}
+    {% if page.lang == "en" %}
+    <link rel="alternate" hreflang="es" href="{{ site.url }}{{ page.lang_toggle_url }}">
+    <link rel="alternate" hreflang="en" href="{{ site.url }}{{ page.url }}">
+    {% else %}
+    <link rel="alternate" hreflang="es" href="{{ site.url }}{{ page.url }}">
+    <link rel="alternate" hreflang="en" href="{{ site.url }}{{ page.lang_toggle_url }}">
+    {% endif %}
+    {% endif %}
     <link rel="icon" href="{{ site.baseurl }}/favicon.ico">
     <link rel="apple-touch-icon" href="{{ site.baseurl }}/apple-touch-icon.png">
     <link rel="manifest" href="{{ site.baseurl }}/site.webmanifest">
@@ -19,7 +28,7 @@
     <meta property="og:description" content="{{ page_description | escape }}">
     <meta property="og:url" content="{{ site.url }}{{ page.url }}">
     <meta property="og:image" content="{{ site.url }}/android-chrome-512x512.png">
-    <meta property="og:locale" content="es_MX">
+    <meta property="og:locale" content="{% if page.lang == 'en' %}en_US{% else %}es_MX{% endif %}">
     <meta name="twitter:card" content="summary">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />

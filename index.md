@@ -4,6 +4,7 @@ title: Ecología del cuidado
 description: >-
   Trabajamos desde una ecología del cuidado para prevenir violencias, reparar
   daños y construir paz con organizaciones, comunidades e instituciones.
+lang_toggle_url: /en/
 ---
 
 <div class="postales-teaser" id="postalesTeaser">

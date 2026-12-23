@@ -4,6 +4,7 @@ title: Recursos
 description: >-
   Plantillas, artículos y herramientas para acompañar procesos de cuidado,
   prevención de violencias y construcción de paz.
+lang_toggle_url: /en/recursos/
 ---
 
 <section class="section section-white">

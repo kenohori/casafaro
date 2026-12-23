@@ -6,9 +6,16 @@
 # - autor:       persona o área que lo realizó (opcional)
 # - url:         enlace al archivo o artículo (opcional)
 # - destacado:   true para mostrarlo como recurso destacado (opcional)
+# - tipo_en / titulo_en / descripcion_en / autor_en: versión en inglés (opcional,
+#   usada por recursos/en/index.md). El cuestionario ProQOL 5 solo existe en español,
+#   así que su url sigue apuntando a /recursos/proqol5/ también en la versión en inglés.
 
 - tipo: Herramienta
   titulo: Herramienta ProQOL 5
   descripcion: Cuestionario de autoevaluación en línea (ProQOL 5) para medir satisfacción compasiva, desgaste y estrés traumático secundario en equipos de cuidado.
   autor: Equipo CasaFaro
   url: "/recursos/proqol5/"
+  tipo_en: Tool
+  titulo_en: "ProQOL 5 Tool (Spanish only)"
+  descripcion_en: Online self-assessment questionnaire (ProQOL 5) to measure compassion satisfaction, burnout, and secondary traumatic stress in caregiving teams. Currently available in Spanish only.
+  autor_en: CasaFaro Team

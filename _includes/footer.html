@@ -6,11 +6,15 @@
                     <img src="{{ site.baseurl }}/img/logo-texto-rojo.svg" alt="CasaFaro" class="brand-logo-text">
                 </div>
                 <p class="footer-tagline">
+                    {% if page.lang == "en" %}
+                    An interdisciplinary lab of ideas and action, working from an ecology of care.
+                    {% else %}
                     Un laboratorio interdisciplinario de ideas y acción, trabajando desde una ecología del cuidado.
+                    {% endif %}
                 </p>
             </div>
             <div class="col-lg-5">
-                <h3 class="footer-title">Hablemos</h3>
+                <h3 class="footer-title">{% if page.lang == "en" %}Let's talk{% else %}Hablemos{% endif %}</h3>
                 <div class="footer-links">
                     <a href="https://casafaro.mx" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i>casafaro.mx</a>
                     <a href="mailto:hola@casafaro.mx"><i class="fa-solid fa-envelope"></i>hola@casafaro.mx</a>
@@ -20,7 +24,7 @@
             </div>
         </div>
         <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-            <span>© 2026 CasaFaro. Ciudad de México.</span>
+            <span>{% if page.lang == "en" %}© 2026 CasaFaro. Mexico City.{% else %}© 2026 CasaFaro. Ciudad de México.{% endif %}</span>
             <span class="footer-bottom-tag">CDMX 2026</span>
         </div>
     </div>
